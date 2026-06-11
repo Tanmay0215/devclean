@@ -1,0 +1,42 @@
+appId: ai.devclean.app
+productName: DevClean
+copyright: Copyright © 2025
+
+mac:
+  category: public.app-category.developer-tools
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+    - target: zip
+      arch:
+        - arm64
+        - x64
+
+dmg:
+  title: DevClean
+  background: build/dmg-bg.png
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+
+files:
+  - dist/**/*
+  - assets/**/*
+  - package.json
+
+directories:
+  buildResources: build
+  output: release
+
+extraMetadata:
+  main: dist/main/index.js
